@@ -1,0 +1,6 @@
+# Real AWS — credentials/region from default provider chain (instance role, env vars, etc.).
+spring:
+  cloud:
+    aws:
+      region:
+        static: ${AWS_REGION:us-east-1}

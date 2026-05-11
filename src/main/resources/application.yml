@@ -1,0 +1,12 @@
+spring:
+  profiles:
+    active: local-mock
+  application:
+    name: tasks
+
+server:
+  port: 8080
+
+app:
+  queue:
+    name: tasks-queue

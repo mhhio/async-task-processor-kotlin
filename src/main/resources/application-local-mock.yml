@@ -1,0 +1,14 @@
+# In-process queue, no real AWS calls. We still let Spring Cloud AWS bootstrap
+# (it scans the classpath unconditionally), but feed it dummy credentials so the
+# autoconfiguration is satisfied. The actual SQS sender/listener beans are
+# profile-gated to "localstack"/"aws", so nothing ever talks to AWS in this mode.
+spring:
+  cloud:
+    aws:
+      region:
+        static: us-east-1
+      credentials:
+        access-key: dummy
+        secret-key: dummy
+      sqs:
+        enabled: false
